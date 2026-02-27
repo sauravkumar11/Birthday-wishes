@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Comic Sans MS','Poppins',cursive;
+}
+
+body{
+  background:linear-gradient(135deg,#ffe4ec,#fff6e5);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;  position:relative;
+
+}
+
+.card{
+  width:92%;
+  max-width:380px;
+  background:rgba(255,255,255,.92);
+  border-radius:26px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  animation:fade .6s ease;
+}
+
+.hidden{display:none}
+
+h2{
+  color:#8d4b73;
+  margin-bottom:12px;
+}
+
+p{
+  color:#6b5b63;
+  font-size:20px;
+  margin-bottom:14px;
+  line-height:1.6;
+}
+/* Envelope */
+.envelope{
+  width:220px;
+  height:140px;
+  background:#ffccd5;
+  position:relative;
+  margin:20px auto;
+  border-radius:10px;
+  cursor:pointer;
+  transition:.4s;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ff8fab;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transition:.5s;
+}
+
+.letter-preview{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-weight:bold;
+  color:#8d4b73;
+}
+
+/* Letter */
+.letter{
+  position:relative;
+  width:100%;
+  max-width:320px;
+  margin:auto;
+  height:500px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+/* Girl blurred background */
+.blur-bg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url('Image.png') center/cover;
+  filter:blur(5px);
+  opacity:.6;
+}
+
+/* Text on top */
+.letter-content{
+  position:relative;
+  z-index:2;
+  padding:20px;
+  color:#5e4b56;
+  text-align:center;
+  background:rgba(255,255,255,.5);
+  height:100%;
+}
+
+.letter-content h3{
+  margin-bottom:10px;
+  color:#8d4b73;
+}
+
+.letter-content h4{
+  margin-top:15px;
+  color:#ff4d6d;
+}
+.btn{
+  background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:18px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.rotate{
+  transform:rotate(180deg);
+}
+
+.progress-container{
+  width:100%;
+  background:#ffd6e0;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:15px;
+}
+#wishResult ,#kissReveal{
+  color:#6b5b63;
+  font-size:20px;
+  margin-top:15px;
+}
+.progress-bar{
+  height:15px;
+  width:0%;
+  background:linear-gradient(90deg,#ff4d6d,#ff8fab,#ffc2d1);
+  transition:.3s;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 LOADING -->
+<div class="card" id="s1">
+  <h2>Loading your birthday surprise 💖</h2>
+  <div class="progress-container">
+    <div class="progress-bar" id="bar"></div>
+  </div>
+</div>
+
+<!-- 2 BIRTHDAY WISH -->
+<div class="card hidden" id="s2">
+  <h2>
+    Many Many Congrates of the day Naincy 💖<br><br>
+    Happy Birthday Nainshuuuu 🎉
+  </h2>
+  <button class="btn" onclick="next(2)">Next</button>
+</div>
+
+<!-- 3 STAR -->
+<div class="card hidden" id="s3">
+  <h2>Don't Forget i'm elder than you (1Month) ✨</h2>
+  <button class="btn" onclick="next(3)">Next</button>
+</div>
+
+<!-- 4 MAKE A WISH -->
+<div class="card hidden" id="s4">
+  <h2>Make a wish 🕯
+    <br>Close Your Eyes<br>
+     (Don't worry, it's not a secret, I know it already 😌)
+  </h2>
+  <button class="btn" onclick="checkWish()">Maang liya 😌</button>
+  <p id="wishResult"></p>
+  <button class="btn hidden" id="wishNext" onclick="next(4)">Next</button>
+</div>
+
+<!-- 5 INTERESTING NEW SLIDE -->
+<!-- 5 FAVOURITE PERSON -->
+<div class="card hidden" id="s5">
+  <p>
+    If life had a favourite person list,<br>
+    You would always be on top ❤️
+  </p>
+  <button class="btn" onclick="next(5)">Next</button>
+</div>
+
+<!-- 13 CAKE -->
+<div class="card hidden" id="s13">
+  <div class="cake">🎂</div>
+  <p>Hope your day is as sweet as this cake 💕</p>
+  <button class="btn" onclick="next(13)">Next</button>
+</div>
+
+<!-- 14 NEW CARD -->
+<div class="card hidden" id="s14">
+  <p>
+    You are my favourite notification ✨<br><br>
+    The one I always wait for!
+  </p>
+  <button class="btn" onclick="next(14)">Next</button>
+</div>
+
+<!-- 15 FINAL CARD -->
+<div class="card hidden" id="s15">
+  <p><b>"Ke Arz Kiya Hai"</b></p><br>
+  <p>
+    Ek hi nazar mein aap hamare mehmaan ban gaye,<br><br>
+    Do baatein kya karli saara jahan ban gaye,<br><br>
+    Pass reh kar bhi log hamein apna bana naa paaye,<br><br>
+    Door reh kar bhi aap humari jaan ban gaye..!!
+  </p>
+  <button class="btn" onclick="location.reload()">Restart 🔁</button>
+</div>
+
+<!-- 6 DIAMOND -->
+<div class="card hidden" id="s6">
+  <p>
+    A diamond in the wrong hands<br>
+    Will always be a stone.<br>
+    So be with me<br>
+    I'll take care of you 💎
+  </p>
+  <button class="btn" onclick="next(6)">Next</button>
+</div>
+
+<!-- 7 SECRET -->
+<div class="card hidden" id="s7">
+  <h2>Ye lo kisi ko batana mat...</h2>
+  <button class="btn" onclick="revealKiss()">Ky hai?</button>
+  <h2 id="kissReveal"></h2>
+  <button class="btn hidden" id="kissNext" onclick="next(7)">Next</button>
+</div>
+
+<!-- 8 MUTTHI -->
+<div class="card hidden" id="s8">
+  <h2>Meri mutthi mai kya hai? 🤭</h2>
+
+  <button class="btn" 
+          onmousedown="startHold()" 
+          onmouseup="releaseHold()" 
+          ontouchstart="startHold()" 
+          ontouchend="releaseHold()">
+    Hold to Open ✨
+  </button>
+
+  <p id="mutthiProgress" style="margin-top:12px;"></p>
+  <p id="mutthiResult"></p>
+</div>
+
+<!-- 9 PHONE ULTA -->
+<div class="card hidden" id="s9">
+  <h2 class="rotate">
+    Mere liye phone ulta kar liya  
+    ye pyar nahi toh aur kya hai 💕
+  </h2>
+  <button class="btn" onclick="next(9)">Next</button>
+</div>
+
+<!-- 10 PYAR QUESTION -->
+<div class="card hidden" id="s10">
+  <h2>Ky tum hum se pyar karti ho? 🥹</h2>
+
+  <button class="btn" onclick="loveYes()">Yes ❤️</button><br>
+
+  <button class="btn" id="noBtn"
+          onmouseover="moveNo()"
+          ontouchstart="moveNo()"
+          style="margin-top:10px; position:absolute;">
+    No 😏
+  </button>
+
+  <p id="loveMsg" style="margin-top:15px;"></p>
+</div>
+<!-- 11 SHAYARI 1 -->
+<div class="card hidden" id="s11">
+  <p>
+    Aaj thoda pyaar jataa du kya,<br><br>
+    Tum mere ho sabko bata du kya!<br><br>
+    Teri kalai jo pakad lu mein,<br>
+    Haaye meri jaan gawa du kya!<br><br>
+    Mera kamra bahut udaas hai,<br>
+    Teri ek tasveer laga du kya!<br><br>
+    Tumhe likhne me din chala jayega,<br>
+    Tumhe sochne me raat bita du kya.
+  </p>
+  <button class="btn" onclick="next(11)">Next 💕</button>
+</div>
+
+<!-- 12 SHAYARI 2 -->
+<div class="card hidden" id="s12">
+  <p><b>"Ke Arz Kiya Hai"</b></p><br>
+  <p>
+    Ek hi nazar mein aap hamare mehmaan ban gaye,<br><br>
+    Do baatein kya karli saara jahan ban gaye,<br><br>
+    Pass reh kar bhi log hamein apna bana naa paaye,<br><br>
+    Door reh kar bhi aap humari jaan ban gaye..!!
+  </p>
+<button class="btn" onclick="goToEnvelope()">One Last Thing 💕</button></div>
+<!-- 16 ENVELOPE CARD -->
+<div class="card hidden" id="s16">
+  <h2>A Special Message For You</h2>
+
+  <div class="envelope" onclick="openEnvelope()">
+      <div class="flap"></div>
+      <div class="letter-preview">Open Me..!</div>
+  </div>
+</div>
+
+<!-- 17 LETTER REVEAL -->
+<div class="card hidden" id="s17">
+  <div class="letter">
+      <div class="blur-bg"></div>
+
+      <div class="letter-content">
+        <h3>My Dearest,</h3>
+        <p style="font-size:20px;">
+          Thank you for being my favorite adventure, my comfort, and my happiest place.<br><br>
+
+          Let’s make this year our most beautiful canvas yet, filled with memories, laughter, and endless colors together.
+        </p>
+        <h4>Always Yours ❤️<br>Happy Birthday Naincy....</h4>
+      </div>
+  </div>
+    <button class="btn" onclick="location.reload()">फिर से देखे खातिर 🔁</button>
+
+</div>
+
+<script>
+
+let progress = 0;
+
+let interval = setInterval(() => {
+  progress += 5;
+  document.getElementById("bar").style.width = progress + "%";
+  if (progress >= 100) {
+    clearInterval(interval);
+    setTimeout(() => next(1), 500);
+  }
+}, 150);
+
+let noTry = 0;
+
+function moveNo(){
+
+  let btn = document.getElementById("noBtn");
+
+  let x = Math.random()*150 - 75;
+  let y = Math.random()*100 - 50;
+
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+
+  if(navigator.vibrate){
+    navigator.vibrate(40);
+  }
+
+  noTry++;
+
+  if(noTry == 1){
+    btn.innerText = "Are you sure? 😌";
+  }
+  else if(noTry == 2){
+    btn.innerText = "Soch lo 😏";
+  }
+  else if(noTry == 3){
+    btn.innerText = "Pakka? 🤭";
+  }
+  else if(noTry >= 4){
+    autoYes();
+  }
+}
+
+function autoYes(){
+
+  if(navigator.vibrate){
+    navigator.vibrate([100,50,100]);
+  }
+
+  heartBurst();
+
+  document.getElementById("loveMsg").innerHTML =
+    "Mujhe pata tha 😌❤️";
+
+  setTimeout(()=>next(10),1500);
+}
+// SINGLE next function (fixed)
+function next(n){
+  let current = document.getElementById("s"+n);
+  let nextSlide = document.getElementById("s"+(n+1));
+
+  if(current) current.classList.add("hidden");
+  if(nextSlide) nextSlide.classList.remove("hidden");
+}
+
+
+// Wish check
+function checkWish(){
+  document.getElementById("wishResult").innerHTML =
+    "Hope you will get everything in life ❤️";
+  document.getElementById("wishNext").classList.remove("hidden");
+}
+let holdTimer;
+let holdTime = 0;
+
+function startHold(){
+  holdTime = 0;
+
+  holdTimer = setInterval(()=>{
+    holdTime++;
+
+    // 📳 Vibrate while holding
+    if(navigator.vibrate){
+      navigator.vibrate(50);
+    }
+
+    document.getElementById("mutthiProgress").innerHTML =
+      "Opening... " + (holdTime*20) + "% 🤏";
+
+    if(holdTime >= 5){
+      clearInterval(holdTimer);
+
+      document.getElementById("mutthiResult").innerHTML =
+        "It's YOU ❤️";
+
+      heartBurst();
+
+      setTimeout(()=>next(8),1500);
+    }
+
+  },400);
+}
+
+function releaseHold(){
+  clearInterval(holdTimer);
+  holdTime = 0;
+  document.getElementById("mutthiProgress").innerHTML = "";
+}
+
+function heartBurst(){
+  for(let i=0;i<25;i++){
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+
+    heart.style.position = "fixed";
+    heart.style.left = "50%";
+    heart.style.top = "60%";
+    heart.style.fontSize = "18px";
+    heart.style.transform = "translate(-50%,-50%)";
+    heart.style.zIndex = "999";
+
+    let x = (Math.random() - 0.5) * 300;
+    let y = (Math.random() - 0.5) * 300;
+
+    heart.animate([
+      { transform:"translate(-50%,-50%) scale(1)", opacity:1 },
+      { transform:`translate(${x}px, ${y}px) scale(0.5)`, opacity:0 }
+    ],{
+      duration:1000,
+      easing:"ease-out"
+    });
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+function openEnvelope(){
+  next(16);
+}
+// Confetti effect
+function confetti(){
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.style.position="fixed";
+    c.style.top="0";
+    c.style.width="6px";
+    c.style.height="10px";
+    c.style.background=["#ff4d6d","#ffc2d1","#ff8fab"][Math.floor(Math.random()*3)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animation="fall 3s linear";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+
+// Love button
+function loveYes(){
+
+  // 📳 Soft vibration
+  if(navigator.vibrate){
+    navigator.vibrate([80,40,80]);
+  }
+
+  // ✨ Golden sparkle burst
+  sparkleBurst();
+
+  // 💬 Romantic text appears
+  document.getElementById("loveMsg").innerHTML =
+    "Bas yahi sunna tha 😌❤️";
+
+  // 🌟 Card glow
+  let card = document.getElementById("s10");
+  card.style.boxShadow = "0 0 35px #ffd166";
+
+  // ➡️ Next slide smoothly
+  setTimeout(()=>{
+    card.style.boxShadow = "";
+    next(10);
+  },1500);
+}
+
+function sparkleBurst(){
+
+  for(let i=0;i<25;i++){
+
+    let spark = document.createElement("div");
+    spark.innerHTML = "✨";
+
+    spark.style.position = "fixed";
+    spark.style.left = "50%";
+    spark.style.top = "60%";
+    spark.style.fontSize = "18px";
+    spark.style.transform = "translate(-50%,-50%)";
+    spark.style.zIndex = "999";
+
+    let x = (Math.random() - 0.5) * 300;
+    let y = (Math.random() - 0.5) * 300;
+
+    spark.animate([
+      { transform:"translate(-50%,-50%) scale(1)", opacity:1 },
+      { transform:`translate(${x}px, ${y}px) scale(0.5)`, opacity:0 }
+    ],{
+      duration:1000,
+      easing:"ease-out"
+    });
+
+    document.body.appendChild(spark);
+    setTimeout(()=>spark.remove(),1000);
+  }
+}
+// Kiss reveal
+function revealKiss(){
+  document.getElementById("kissReveal").innerHTML="😘";
+  document.getElementById("kissNext").classList.remove("hidden");
+}
+function goToEnvelope(){
+  document.getElementById("s12").classList.add("hidden");
+  document.getElementById("s16").classList.remove("hidden");
+}
+
+// Mutthi answer
+function checkMutthi(){
+  let val=document.getElementById("mutthiInput").value.toLowerCase();
+  if(val.includes("you") || val.includes("tum") || val.includes("naincy")){
+    document.getElementById("mutthiResult").innerHTML="Correct 😌 It's YOU ❤️";
+    setTimeout(()=>next(8),1200);
+  }else{
+    document.getElementById("mutthiResult").innerHTML="Hehe wrong 🤭 Try again...";
+  }
+}
+
+</script>
+
+</body>
+</html>
