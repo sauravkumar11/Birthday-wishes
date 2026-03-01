@@ -46,6 +46,7 @@ p{
   font-size:20px;
   margin-bottom:14px;
   line-height:1.6;
+  font-weight: bold;
 }
 /* Envelope */
 .envelope{
@@ -176,7 +177,7 @@ p{
 <!-- 2 BIRTHDAY WISH -->
 <div class="card hidden" id="s2">
   <h2>
-    Many Many Congrates of the day Naincy 💖<br><br>
+    Many Many Congrates of the day Naincy 💖<br></br>
     Happy Birthday Nainshuuuu 🎉
   </h2>
   <button class="btn" onclick="next(2)">Next</button>
@@ -184,15 +185,19 @@ p{
 
 <!-- 3 STAR -->
 <div class="card hidden" id="s3">
-  <h2>Don't Forget i'm elder than you (1Month) ✨</h2>
+  <h2>Don't Forget i'm elder than you (1 Month) ✨</h2>
   <button class="btn" onclick="next(3)">Next</button>
+
+
+
+  
 </div>
 
 <!-- 4 MAKE A WISH -->
 <div class="card hidden" id="s4">
   <h2>Make a wish 🕯
-    <br>Close Your Eyes<br>
-     (Don't worry, it's not a secret, I know it already 😌)
+    <br>Close Your Eyes<br><br>
+     (Don't worry,<br> it's not a secret,<br> I know it already 😌)
   </h2>
   <button class="btn" onclick="checkWish()">Maang liya 😌</button>
   <p id="wishResult"></p>
@@ -209,56 +214,55 @@ p{
   <button class="btn" onclick="next(5)">Next</button>
 </div>
 
-<!-- 13 CAKE -->
-<div class="card hidden" id="s13">
+<!-- 6 CAKE -->
+<div class="card hidden" id="s6">
   <div class="cake">🎂</div>
   <p>Hope your day is as sweet as this cake 💕</p>
-  <button class="btn" onclick="next(13)">Next</button>
+  <button class="btn" onclick="next(6)">Next</button>
 </div>
 
-<!-- 14 NEW CARD -->
-<div class="card hidden" id="s14">
+<!-- 7 NEW CARD -->
+<div class="card hidden" id="s7">
   <p>
-    You are my favourite notification ✨<br><br>
+    You are my favourite notification ✨<br>
     The one I always wait for!
   </p>
-  <button class="btn" onclick="next(14)">Next</button>
+  <button class="btn" onclick="next(7)">Next</button>
 </div>
 
-<!-- 15 FINAL CARD -->
-<div class="card hidden" id="s15">
-  <p><b>"Ke Arz Kiya Hai"</b></p><br>
+<!-- 8 FINAL CARD -->
+<div class="card hidden" id="s8">
+  <h2>Happy Holi, dear Nainshu! 🌈</h2>
   <p>
-    Ek hi nazar mein aap hamare mehmaan ban gaye,<br><br>
-    Do baatein kya karli saara jahan ban gaye,<br><br>
-    Pass reh kar bhi log hamein apna bana naa paaye,<br><br>
-    Door reh kar bhi aap humari jaan ban gaye..!!
+    May your life be painted with the brightest colors of joy,<br>
+    your heart filled with love, and your days sprinkled<br>
+    with laughter and sweet memories.
   </p>
-  <button class="btn" onclick="location.reload()">Restart 🔁</button>
+  <button class="btn" onclick="next(8)">Next</button>
 </div>
 
-<!-- 6 DIAMOND -->
-<div class="card hidden" id="s6">
+<!-- 9 DIAMOND -->
+<div class="card hidden" id="s9">
   <p>
     A diamond in the wrong hands<br>
     Will always be a stone.<br>
     So be with me<br>
     I'll take care of you 💎
   </p>
-  <button class="btn" onclick="next(6)">Next</button>
+  <button class="btn" onclick="next(9)">Next</button>
 </div>
 
-<!-- 7 SECRET -->
-<div class="card hidden" id="s7">
+<!-- 10 SECRET -->
+<div class="card hidden" id="s10">
   <h2>Ye lo kisi ko batana mat...</h2>
   <button class="btn" onclick="revealKiss()">Ky hai?</button>
   <h2 id="kissReveal"></h2>
-  <button class="btn hidden" id="kissNext" onclick="next(7)">Next</button>
+  <button class="btn hidden" id="kissNext" onclick="next(10)">Next</button>
 </div>
 
-<!-- 8 MUTTHI -->
-<div class="card hidden" id="s8">
-  <h2>Meri mutthi mai kya hai? 🤭</h2>
+<!-- 11 MUTTHI -->
+<div class="card hidden" id="s11">
+  <h2>Meri mutthi mai kya hai 👊? 🤭</h2>
 
   <button class="btn" 
           onmousedown="startHold()" 
@@ -272,17 +276,17 @@ p{
   <p id="mutthiResult"></p>
 </div>
 
-<!-- 9 PHONE ULTA -->
-<div class="card hidden" id="s9">
+<!-- 12 PHONE ULTA -->
+<div class="card hidden" id="s12">
   <h2 class="rotate">
     Mere liye phone ulta kar liya  
     ye pyar nahi toh aur kya hai 💕
   </h2>
-  <button class="btn" onclick="next(9)">Next</button>
+  <button class="btn" onclick="next(12)">Next</button>
 </div>
 
-<!-- 10 PYAR QUESTION -->
-<div class="card hidden" id="s10">
+<!-- 13 PYAR QUESTION -->
+<div class="card hidden" id="s13">
   <h2>Ky tum hum se pyar karti ho? 🥹</h2>
 
   <button class="btn" onclick="loveYes()">Yes ❤️</button><br>
@@ -296,31 +300,31 @@ p{
 
   <p id="loveMsg" style="margin-top:15px;"></p>
 </div>
-<!-- 11 SHAYARI 1 -->
-<div class="card hidden" id="s11">
+<!-- 14 SHAYARI 1 -->
+<div class="card hidden" id="s14">
   <p>
-    Aaj thoda pyaar jataa du kya,<br><br>
-    Tum mere ho sabko bata du kya!<br><br>
+    Aaj thoda pyaar jataa du kya,<br>
+    Tum mere ho sabko bata du kya!<br>
     Teri kalai jo pakad lu mein,<br>
-    Haaye meri jaan gawa du kya!<br><br>
+    Haaye meri jaan gawa du kya!<br>
     Mera kamra bahut udaas hai,<br>
-    Teri ek tasveer laga du kya!<br><br>
+    Teri ek tasveer laga du kya!<br>
     Tumhe likhne me din chala jayega,<br>
     Tumhe sochne me raat bita du kya.
   </p>
-  <button class="btn" onclick="next(11)">Next 💕</button>
+  <button class="btn" onclick="next(14)">Next 💕</button>
 </div>
 
-<!-- 12 SHAYARI 2 -->
-<div class="card hidden" id="s12">
+<!-- 15 SHAYARI 2 -->
+<div class="card hidden" id="s15">
   <p><b>"Ke Arz Kiya Hai"</b></p><br>
   <p>
-    Ek hi nazar mein aap hamare mehmaan ban gaye,<br><br>
-    Do baatein kya karli saara jahan ban gaye,<br><br>
-    Pass reh kar bhi log hamein apna bana naa paaye,<br><br>
+    Ek hi nazar mein aap hamare mehmaan ban gaye,<br>
+    Do baatein kya karli saara jahan ban gaye,<br>
+    Pass reh kar bhi log hamein apna bana naa paaye,<br>
     Door reh kar bhi aap humari jaan ban gaye..!!
   </p>
-<button class="btn" onclick="goToEnvelope()">One Last Thing 💕</button></div>
+<button class="btn" onclick="next(15)">One Last Thing 💕</button></div>
 <!-- 16 ENVELOPE CARD -->
 <div class="card hidden" id="s16">
   <h2>A Special Message For You</h2>
@@ -339,15 +343,29 @@ p{
       <div class="letter-content">
         <h3>My Dearest,</h3>
         <p style="font-size:20px;">
-          Thank you for being my favorite adventure, my comfort, and my happiest place.<br><br>
+          Thank you for being my favorite adventure, my comfort, and my happiest place.<br>
 
-          Let’s make this year our most beautiful canvas yet, filled with memories, laughter, and endless colors together.
+          Let’s make this year our most beautiful canvas yet,<br> filled with memories, laughter, and endless colors together.
         </p>
         <h4>Always Yours ❤️<br>Happy Birthday Naincy....</h4>
       </div>
   </div>
-    <button class="btn" onclick="location.reload()">फिर से देखे खातिर 🔁</button>
+    <button class="btn" onclick="next(17)">Chup Bakbaas nahi karo 💕</button>
 
+</div>
+
+<!-- 18 RATING CARD -->
+<div class="card hidden" id="s18">
+  <h2>Rate my effort</h2>
+  <div id="rating" style="font-size:32px;cursor:pointer;">
+    <span class="star" data-val="1" onclick="rate(this)">⭐</span>
+    <span class="star" data-val="2" onclick="rate(this)">⭐</span>
+    <span class="star" data-val="3" onclick="rate(this)">⭐</span>
+    <span class="star" data-val="4" onclick="rate(this)">⭐</span>
+    <span class="star" data-val="5" onclick="rate(this)">⭐</span>
+  </div>
+  <p id="ratingMsg" style="margin-top:12px;"></p>
+  <button class="btn hidden" id="ratingReplay" onclick="location.reload()">Replay the Magic ✨</button>
 </div>
 
 <script>
@@ -405,16 +423,25 @@ function autoYes(){
   document.getElementById("loveMsg").innerHTML =
     "Mujhe pata tha 😌❤️";
 
-  setTimeout(()=>next(10),1500);
+  setTimeout(()=>next(13),1500);
 }
 // SINGLE next function (fixed)
 function next(n){
   let current = document.getElementById("s"+n);
-  let nextSlide = document.getElementById("s"+(n+1));
-
   if(current) current.classList.add("hidden");
+
+  // find the next slide with a higher number
+  let nextSlide = null;
+  for(let i = n + 1; i < 100; i++){
+    let el = document.getElementById("s" + i);
+    if(el){
+      nextSlide = el;
+      break;
+    }
+  }
   if(nextSlide) nextSlide.classList.remove("hidden");
 }
+
 
 
 // Wish check
@@ -444,11 +471,11 @@ function startHold(){
       clearInterval(holdTimer);
 
       document.getElementById("mutthiResult").innerHTML =
-        "It's YOU ❤️";
+        "It's love for YOU ❤️";
 
       heartBurst();
 
-      setTimeout(()=>next(8),1500);
+      setTimeout(()=>next(11),1500);
     }
 
   },400);
@@ -523,13 +550,13 @@ function loveYes(){
     "Bas yahi sunna tha 😌❤️";
 
   // 🌟 Card glow
-  let card = document.getElementById("s10");
+  let card = document.getElementById("s13");
   card.style.boxShadow = "0 0 35px #ffd166";
 
   // ➡️ Next slide smoothly
   setTimeout(()=>{
     card.style.boxShadow = "";
-    next(10);
+    next(13);
   },1500);
 }
 
@@ -567,9 +594,10 @@ function revealKiss(){
   document.getElementById("kissReveal").innerHTML="😘";
   document.getElementById("kissNext").classList.remove("hidden");
 }
+// envelope jump no longer needed; next(12) will handle it
+// kept for backward-compatibility but simply delegates to next()
 function goToEnvelope(){
-  document.getElementById("s12").classList.add("hidden");
-  document.getElementById("s16").classList.remove("hidden");
+  next(12);
 }
 
 // Mutthi answer
@@ -577,10 +605,30 @@ function checkMutthi(){
   let val=document.getElementById("mutthiInput").value.toLowerCase();
   if(val.includes("you") || val.includes("tum") || val.includes("naincy")){
     document.getElementById("mutthiResult").innerHTML="Correct 😌 It's YOU ❤️";
-    setTimeout(()=>next(8),1200);
+    setTimeout(()=>next(11),1200);
   }else{
     document.getElementById("mutthiResult").innerHTML="Hehe wrong 🤭 Try again...";
   }
+}
+
+// Go to specific slide
+function goTo(id) {
+  // hide whatever is visible now
+  document.querySelector('.card:not(.hidden)')?.classList.add('hidden');
+  document.getElementById(id)?.classList.remove('hidden');
+}
+
+// rating helper
+function rate(el) {
+  // color all stars to give impression of 5-star rating
+  let stars = document.querySelectorAll('#rating .star');
+  stars.forEach(s => {
+    s.style.color = '#ffd700'; // gold
+  });
+
+  document.getElementById('ratingMsg').innerText =
+    'Thanks for 5‑star rating and appreciating my efforts, Nainshu! 😊';
+  document.getElementById('ratingReplay').classList.remove('hidden');
 }
 
 </script>
